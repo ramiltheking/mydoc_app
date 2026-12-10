@@ -56,7 +56,7 @@ class _LoginScreenState extends State<LoginScreen>
                     ),
                   ),
                   Positioned(
-                    right: 0,
+                    right: -35,
                     bottom: 0,
                     child: IgnorePointer(
                       child: Transform.rotate(
