@@ -123,4 +123,8 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    'mydoc' => [
+        'api_token' => env('MYDOC_API_TOKEN', '')
+    ]
+
 ];
