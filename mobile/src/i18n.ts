@@ -12,6 +12,21 @@ export const translations = {
     getCode: "Получить код",
     back: "Назад",
     next: "Далее",
+    login: "Войти",
+    register: "Зарегистрироваться",
+    password: "Пароль",
+    passwordTitle: "Введите пароль",
+    passwordDescription: "Введите пароль от вашего аккаунта",
+    forgotPassword: "Забыли пароль?",
+    forgotPasswordMessage: "На момент проведения хакатона данная функция отключена, чтобы избежать проблем с неподходящим под тестового пользователя паролем",
+    accountNotFoundTitle: "Аккаунт не найден",
+    accountNotFoundDescription: "По этому номеру телефона\nнет зарегистрированного\nаккаунта",
+    welcomeBack: "Здравствуйте,",
+    incorrectPassword: "Неверно введенный пароль",
+    requestError: "Не удалось выполнить запрос. Попробуйте ещё раз.",
+    error:{
+      notFoundUser: "Пользователь не найден.\nХотите зарегистрироваться?"
+    }
   },
   kk: {
     greeting: "Қош келдіңіз\n",
@@ -25,6 +40,21 @@ export const translations = {
     getCode: "Код алу",
     back: "Артқа",
     next: "Келесі",
+    login: "Кіру",
+    register: "Тіркелу",
+    password: "Құпиясөз",
+    passwordTitle: "Құпиясөзді енгізіңіз",
+    passwordDescription: "Аккаунтыңыздың құпиясөзін енгізіңіз",
+    forgotPassword: "Құпиясөзді ұмыттыңыз ба?",
+    forgotPasswordMessage: "Хакатон кезінде тест қолданушысына сәйкес келмейтін құпиясөз мәселелерін болдырмау үшін бұл функция өшірілді",
+    accountNotFoundTitle: "Аккаунт табылмады",
+    accountNotFoundDescription: "Осы телефон нөмірі бойынша\nтіркелген аккаунт жоқ",
+    welcomeBack: "Сәлеметсіз бе,",
+    incorrectPassword: "Құпиясөз қате енгізілді",
+    requestError: "Сұрауды орындау мүмкін болмады. Қайталап көріңіз.",
+    error: {
+      notFoundUser: "Пайдаланушы табылмады. \nТіркелгіңіз келе ме?"
+    }
   },
 };
 export type Language = keyof typeof translations;
