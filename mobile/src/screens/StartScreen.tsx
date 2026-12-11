@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
@@ -33,8 +32,7 @@ export default function StartScreen() {
       <Text style={s.heading}>{t.greeting}<Text style={s.mydoc}>MyDoc</Text></Text><View style={{height:14}}/><Text style={s.description}>{t.description}</Text></View>
     </View>
     <View style={{flex:1}}><View style={{position:'absolute',width:430,height:430,borderRadius:215,backgroundColor:c.waveFar,right:-185+p*28,top:-55}}/><View style={{position:'absolute',width:390,height:390,borderRadius:195,backgroundColor:c.waveNear,right:-205-p*7,top:-19}}/>
-      <View style={{position:'absolute',right:-55,top:0,width:370,height:435}}><Image source={doctor} resizeMode="contain" style={{width:370,height:435}}/><LinearGradient colors={['transparent',c.background]} locations={[.78,1]} style={{position:'absolute',bottom:0,left:0,right:0,height:160}} /></View>
-      {!compact && <LinearGradient pointerEvents="none" colors={['transparent',c.background]} style={{position:'absolute',bottom:0,left:0,right:0,height:100}}/>}
+      <View style={{position:'absolute',right:-55,top:-50,width:370,height:435}}><Image source={doctor} resizeMode="contain" style={{width:370,height:435}}/></View>
       <View style={{position:'absolute',left:14,top:compact?5:35,gap:8}}>{([['arrow',t.appointment],['card',t.medicalCard],['bell',t.reminders]] as const).map(([kind,label])=><View key={kind} style={s.benefit}><Icon kind={kind}/><Text style={s.benefitText}>{label}</Text></View>)}</View>
     </View>
     <View style={{paddingHorizontal:14,paddingTop:12,paddingBottom:40}}><Pressable onPress={()=>router.push('/login')} style={s.button}><Text style={s.buttonText}>{t.signIn}</Text><Icon kind="arrow" color={c.buttonText} size={20}/></Pressable></View>
