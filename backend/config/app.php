@@ -124,7 +124,10 @@ return [
     ],
 
     'mydoc' => [
-        'api_token' => env('MYDOC_API_TOKEN', '')
+        'api' => [
+            'token' => env('MYDOC_API_TOKEN', ''),
+            'url' => env('MYDOC_API_URL', ''),
+        ]
     ]
 
 ];
