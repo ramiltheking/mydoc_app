@@ -1,4 +1,3 @@
-import { ActivityIndicator, View } from "react-native";
 import { Redirect } from "expo-router";
 import { useEffect, useState } from "react";
 import {
@@ -8,6 +7,7 @@ import {
   saveSession,
 } from "../services/auth";
 import StartScreen from "../screens/StartScreen";
+import LoaderScreen from "../screens/LoaderScreen";
 
 export default function Index() {
   const [route, setRoute] = useState<string | null>(null);
@@ -30,12 +30,7 @@ export default function Index() {
       }
     })();
   }, []);
-  if (!route)
-    return (
-      <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-        <ActivityIndicator color="#DF0161" />
-      </View>
-    );
+  if (!route) return <LoaderScreen />;
   if (route === "guest") return <StartScreen />;
   return <Redirect href="/home" />;
 }
