@@ -62,3 +62,33 @@ export async function saveSession(token: string, user: AuthenticatedUser) {
     SecureStore.setItemAsync("auth.user", JSON.stringify(user)),
   ]);
 }
+
+export async function getSession() {
+  const [token, userJson] = await Promise.all([
+    SecureStore.getItemAsync("auth.token"),
+    SecureStore.getItemAsync("auth.user"),
+  ]);
+  if (!token || !userJson) return null;
+  try {
+    return { token, user: JSON.parse(userJson) as AuthenticatedUser };
+  } catch {
+    await clearSession();
+    return null;
+  }
+}
+
+export async function getCurrentUser(token: string) {
+  const response = await fetch(`${apiUrl}/me`, {
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+  });
+  if (!response.ok) return null;
+  const data = (await response.json()) as { success?: boolean; user?: AuthenticatedUser };
+  return data.success && data.user ? data.user : null;
+}
+
+export async function clearSession() {
+  await Promise.all([
+    SecureStore.deleteItemAsync("auth.token"),
+    SecureStore.deleteItemAsync("auth.user"),
+  ]);
+}

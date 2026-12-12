@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ActivityIndicator, Alert, Text, TextInput, View } from "react-native";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import Svg, { Path } from "react-native-svg";
 import { AnimatedPressable as Pressable } from "../components/AnimatedPressable";
 import { AuthScreen, authStyles as s } from "../components/AuthScreen";
@@ -51,6 +51,7 @@ export default function PasswordScreen() {
         return;
       }
       await saveSession(result.token, result.user);
+      router.replace("/home");
     } catch {
       Alert.alert(t.loginTitle, t.requestError, [{ text: "OK" }]);
     } finally {

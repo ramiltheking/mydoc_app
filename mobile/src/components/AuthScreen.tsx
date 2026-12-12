@@ -90,7 +90,7 @@ export function AuthScreen({
             <Image
               source={logo}
               resizeMode="contain"
-              style={{ width: 306, height: (compact ? 80 : 100) * 1.8 }}
+              style={{ width: 306, height: (compact ? 40 : 50) * 1.8, marginTop: 16 }}
             />
           </View>
           <View style={{ height: 50 }} />
